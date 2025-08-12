@@ -1,12 +1,44 @@
-/*Name this external file gallery.js*/
-function upDate(previewPic) {
-    console.log("Mouse over detected!");
-    console.log("Alt text:", previewPic.alt);
-    console.log("Image source:", previewPic.src);
-    document.getElementById("image").style.backgroundImage = `url('${previewPic.src}')`;
-    document.getElementById("image").innerHTML = previewPic.alt;
+function upDate(previewPic){
+  console.log("upDate triggered");
+  console.log("previewPic element:", previewPic);
+  console.log("previewPic.src:", previewPic.src);
+  console.log("previewPic.alt:", previewPic.alt);
+
+  var imageDiv = document.getElementById('image');
+  if (!imageDiv) {
+    console.error("Element with id 'image' not found.");
+    return;
+  }
+
+  imageDiv.style.backgroundImage = "url('" + previewPic.src + "')";
+
+  imageDiv.textContent = previewPic.alt || "";
 }
-function unDo() {
-    document.getElementById("image").style.backgroundImage = "url('')";
-    document.getElementById("image").innerHTML = "Hover over an image below to display here.";
+
+function unDo(){
+  console.log("unDo triggered");
+
+  var imageDiv = document.getElementById('image');
+  if (!imageDiv) {
+    console.error("Element with id 'image' not found.");
+    return;
+  }
+
+  imageDiv.style.backgroundImage = "url('')";
+
+  imageDiv.textContent = "Hover over an image below to display here.";
 }
+
+function addTabFocus() {
+  console.log("addTabFocus() called on load — adding tabindex to preview images.");
+
+  var thumbs = document.querySelectorAll('img.preview');
+  for (var i = 0; i < thumbs.length; i++) {
+    var img = thumbs[i];
+    img.setAttribute('tabindex', '0');
+    img.setAttribute('tabfocus', 'true');
+    console.log("Added tabindex and tabfocus to image index", i, "src:", img.src);
+  }
+}
+
+window.addEventListener('load', addTabFocus);
